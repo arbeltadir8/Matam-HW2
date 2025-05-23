@@ -11,4 +11,5 @@ public:
     Matrix();
     ~Matrix();
     Matrix(Matrix& matrix2);
+    Matrix& operator=(const Matrix& matrix2);
 };
