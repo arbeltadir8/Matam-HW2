@@ -1,0 +1,19 @@
+# CMake build directory
+cmake-build-debug/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+Makefile
+cmake_install.cmake
+compile_commands.json
+
+# IDE specific files (CLion, JetBrains)
+.idea/
+
+# OS junk files (MacOS specific)
+.DS_Store
+
+# Temporary files from editors (e.g. vim swap files)
+*.swp
+tests/verify.target
