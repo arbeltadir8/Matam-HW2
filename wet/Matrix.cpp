@@ -1,8 +1,9 @@
 #include "Matrix.h"
+#include "Utilities.h"
 
 using namespace std;
 
-Matrix::Matrix(int width, int length, int initial_value) : width(width), length(length)
+Matrix::Matrix(int length, int width, int initial_value) : width(width), length(length)
 {
     data = new int[width * length];
 
@@ -58,12 +59,31 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix)
     {
         for (int j = 0; j < matrix.width; j++)
         {
-            os << "| " << matrix.data[i * matrix.width + j];
+            os << "|" << matrix.data[i * matrix.width + j];
         }
         os << "|" << endl;
     }
     return os;
 }
+
+Matrix Matrix::operator+(const Matrix& matrix2) const
+{
+    if(this->width != matrix2.width || this->length != matrix2.length)
+    {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix sum(matrix2.length, matrix2.length);
+    for (int i = 0; i < matrix2.length; i++)
+    {
+        for (int j = 0; j < matrix2.width; j++)
+        {
+            data[i * sum.length + matrix2.width] = matrix2.data[i * sum.length + matrix2.width];
+        }
+    }
+    return sum;
+}
+
+
 
 
 
