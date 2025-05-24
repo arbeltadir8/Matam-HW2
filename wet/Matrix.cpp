@@ -129,7 +129,7 @@ Matrix Matrix::operator*(const int scalar) const {
     return result;
 }
 
-Matrix operator*(const int scalar, const Matrix matrix) {
+Matrix operator*(const int scalar, const Matrix& matrix) {
     Matrix result(matrix);
     for (int i = 0; i < result.length; i++) {
         for (int j = 0; j < result.width; j++) {
@@ -146,4 +146,49 @@ Matrix Matrix::operator-() const {
 Matrix Matrix::operator*=(const int scalar) const {
     Matrix result(*this);
     return (result * scalar);
+}
+
+bool Matrix::operator==(const Matrix& matrix2) const {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    for (int i = 0; i < length; i++) {
+        for (int j = 0; j < width; j++) {
+            if (this->data[i * width + j] == matrix2.data[i * width + j]) {
+                continue;
+            }
+            return false;
+        }
+    }
+    return true;
+}
+
+bool Matrix::operator!=(const Matrix& matrix2) const {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+
+    return (!((*this) == matrix2));
+}
+
+Matrix Matrix::rotateClockwise() const {
+    Matrix rotate(this->width, this->length);
+
+    for (int i = 0; i < rotate.length; i++) {
+        for (int j = 0; j < rotate.width; j++) {
+            rotate(j, this->length - 1 - i) = (*this)(i, j);
+        }
+    }
+    return rotate;
+}
+
+Matrix Matrix::rotateCounterClockwise() const {
+    Matrix rotate(this->width, this->length);
+
+    for (int i = 0; i < rotate.length; i++) {
+        for (int j = 0; j < rotate.width; j++) {
+            rotate(j, this->length - 1 - i) = (*this)(i, j);
+        }
+    }
+    return rotate;
 }
