@@ -119,3 +119,31 @@ Matrix& Matrix::operator*=(const Matrix& matrix2) {
     return *this;
 }
 
+Matrix Matrix::operator*(const int scalar) const {
+    Matrix result(*this);
+    for (int i = 0; i < width; i++) {
+        for (int j = 0; j < length; j++) {
+            data[i * width + j] *= scalar;
+        }
+    }
+    return result;
+}
+
+Matrix operator*(const int scalar, const Matrix matrix) {
+    Matrix result(matrix);
+    for (int i = 0; i < result.length; i++) {
+        for (int j = 0; j < result.width; j++) {
+            result.data[i * result.width + j] *= scalar;
+        }
+    }
+    return result;
+}
+
+Matrix Matrix::operator-() const {
+    return ((*this) * (-1));
+}
+
+Matrix Matrix::operator*=(const int scalar) const {
+    Matrix result(*this);
+    return (result * scalar);
+}

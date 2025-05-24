@@ -19,4 +19,8 @@ public:
     Matrix& operator+=(const Matrix& matrix2);
     Matrix& operator-=(const Matrix& matrix2);
     Matrix& operator*=(const Matrix& matrix2);
+    Matrix operator*(const int scalar) const;
+    friend Matrix operator*(const int scalar, const Matrix matrix);
+    Matrix operator-() const;
+    Matrix operator*=(const int scalar) const;
 };
