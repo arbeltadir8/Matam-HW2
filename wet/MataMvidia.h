@@ -12,8 +12,11 @@ class MataMvidia {
     string creator_name;
 
 public:
-    MataMvidia(string movie_name, string creator_name, Matrix* frames, int movie_length);
+    MataMvidia(const string movie_name, const string creator_name, const Matrix* frames,
+               const int movie_length);
     ~MataMvidia();
+    MataMvidia(const MataMvidia& matrix2);
+    
 };
 
 
