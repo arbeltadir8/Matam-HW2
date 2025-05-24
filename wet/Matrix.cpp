@@ -58,7 +58,7 @@ Matrix& Matrix::operator=(const Matrix& matrix2)
 
 int& Matrix::operator()(int row, int col)
 {
-    if(row > length || col > width)
+    if (row > length || col > width)
     {
         exitWithError(MatamErrorType::OutOfBounds);
     }
@@ -84,17 +84,33 @@ Matrix Matrix::operator+(const Matrix& matrix2) const
     {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    Matrix sum(matrix2.length, matrix2.length);
+    Matrix sum(*this);
     for (int i = 0; i < matrix2.length; i++)
     {
         for (int j = 0; j < matrix2.width; j++)
         {
-            data[i * sum.length + matrix2.width] = matrix2.data[i * sum.length + matrix2.width];
+            data[i * sum.length + matrix2.width] += matrix2.data[i * sum.length + matrix2.width];
         }
     }
     return sum;
 }
 
+Matrix Matrix::operator-(const Matrix& matrix2) const
+{
+    if (this->width != matrix2.width || this->length != matrix2.length)
+    {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix sum(*this);
+    for (int i = 0; i < matrix2.length; i++)
+    {
+        for (int j = 0; j < matrix2.width; j++)
+        {
+            data[i * sum.length + matrix2.width] -= matrix2.data[i * sum.length + matrix2.width];
+        }
+    }
+    return sum;
+}
 
 
 
