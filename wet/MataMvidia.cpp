@@ -72,3 +72,13 @@ MataMvidia MataMvidia::operator+(const MataMvidia movie2) const {
     return (temp += movie2);
 }
 
+ostream& operator<<(ostream& os, const MataMvidia& movie) {
+    os << "Movie Name: " << movie.movie_name << endl;
+    os << "Author: " << movie.creator_name << endl;
+    for(int i = 0 ; i < movie.movie_length ; i++) {
+        os << "Frame " << i << ":" << endl;
+        os << movie.frames[i] << endl;
+    }
+    os << "-----End of Movie-----" << endl;
+    return os;
+}

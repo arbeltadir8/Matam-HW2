@@ -21,6 +21,7 @@ public:
     MataMvidia& operator+=(const Matrix matrix2);
     MataMvidia& operator+=(const MataMvidia movie2);
     MataMvidia operator+(const MataMvidia movie2) const;
+    friend ostream& operator<<(ostream& os, const MataMvidia& movie);
 };
 
 
