@@ -3,74 +3,58 @@
 
 using namespace std;
 
-Matrix::Matrix(int length, int width, int initial_value) : width(width), length(length)
-{
+Matrix::Matrix(int length, int width, int initial_value) : width(width), length(length) {
     data = new int[width * length];
 
-    for (int i = 0; i < width * length; i++)
-    {
+    for (int i = 0; i < width * length; i++) {
         data[i] = initial_value;
     }
 }
 
-Matrix::Matrix(): width(0), length(0), data(nullptr)
-{
+Matrix::Matrix(): width(0), length(0), data(nullptr) {
 }
 
-Matrix::~Matrix()
-{
+Matrix::~Matrix() {
     delete[] data;
 }
 
 Matrix::Matrix(const Matrix& matrix2) : width(matrix2.width), length(matrix2.length),
-                                        data(new int[width * length])
-{
-    if (this->width != matrix2.width || this->length != matrix2.length)
-    {
+                                        data(new int[width * length]) {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    for (int i = 0; i < width * length; i++)
-    {
+    for (int i = 0; i < width * length; i++) {
         data[i] = matrix2.data[i];
     }
 }
 
-Matrix& Matrix::operator=(const Matrix& matrix2)
-{
-    if (this->width != matrix2.width || this->length != matrix2.length)
-    {
+Matrix& Matrix::operator=(const Matrix& matrix2) {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    if (this == &matrix2)
-    {
+    if (this == &matrix2) {
         return *this;
     }
     delete[] data;
     data = new int[matrix2.width * matrix2.length];
     width = matrix2.width;
     length = matrix2.length;
-    for (int i = 0; i < width * length; i++)
-    {
+    for (int i = 0; i < width * length; i++) {
         data[i] = matrix2.data[i];
     }
     return *this;
 }
 
-int& Matrix::operator()(int row, int col)
-{
-    if (row > length || col > width)
-    {
+int& Matrix::operator()(int row, int col) {
+    if (row > length || col > width) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
     return this->data[row * width + col];
 }
 
-std::ostream& operator<<(std::ostream& os, const Matrix& matrix)
-{
-    for (int i = 0; i < matrix.length; i++)
-    {
-        for (int j = 0; j < matrix.width; j++)
-        {
+std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
+    for (int i = 0; i < matrix.length; i++) {
+        for (int j = 0; j < matrix.width; j++) {
             os << "|" << matrix.data[i * matrix.width + j];
         }
         os << "|" << endl;
@@ -78,40 +62,47 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix)
     return os;
 }
 
-Matrix Matrix::operator+(const Matrix& matrix2) const
-{
-    if (this->width != matrix2.width || this->length != matrix2.length)
-    {
+Matrix Matrix::operator+(const Matrix& matrix2) const {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
     Matrix sum(*this);
-    for (int i = 0; i < matrix2.length; i++)
-    {
-        for (int j = 0; j < matrix2.width; j++)
-        {
+    for (int i = 0; i < matrix2.length; i++) {
+        for (int j = 0; j < matrix2.width; j++) {
             data[i * sum.length + matrix2.width] += matrix2.data[i * sum.length + matrix2.width];
         }
     }
     return sum;
 }
 
-Matrix Matrix::operator-(const Matrix& matrix2) const
-{
-    if (this->width != matrix2.width || this->length != matrix2.length)
-    {
+
+Matrix Matrix::operator-(const Matrix& matrix2) const {
+    if (this->width != matrix2.width || this->length != matrix2.length) {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
-    Matrix sum(*this);
-    for (int i = 0; i < matrix2.length; i++)
-    {
-        for (int j = 0; j < matrix2.width; j++)
-        {
-            data[i * sum.length + matrix2.width] -= matrix2.data[i * sum.length + matrix2.width];
+    Matrix diff(*this);
+    for (int i = 0; i < matrix2.length; i++) {
+        for (int j = 0; j < matrix2.width; j++) {
+            data[i * diff.length + matrix2.width] -= matrix2.data[i * diff.length + matrix2.width];
         }
     }
-    return sum;
+    return diff;
 }
 
+Matrix Matrix::operator*(const Matrix& matrix2) const {
+    if (this->width != matrix2.length) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    Matrix multi(this->length, matrix2.width);
+    for (int i = 0; i < multi.width ; i++) {
+        for(int j = 0; j < multi.length ; j++) {
+            for(int k = 0 ; k < this->width ; k++) {
+                multi(i , j) += *this(i, k) + matrix2(k, j);
+            }
+        }
+    }
+    return multi;
+}
 
 
 

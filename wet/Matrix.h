@@ -16,4 +16,5 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
     Matrix operator+(const Matrix& matrix2) const;
     Matrix Matrix::operator-(const Matrix& matrix2) const;
+    Matrix Matrix::operator*(const Matrix& matrix2) const;
 };
