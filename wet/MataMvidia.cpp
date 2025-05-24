@@ -18,13 +18,13 @@ MataMvidia::MataMvidia(const MataMvidia& movie2) {
 }
 
 
-MataMvidia& MataMvidia::operator=(const MataMvidia&  movie2) {
+MataMvidia& MataMvidia::operator=(const MataMvidia& movie2) {
     if (this == &movie2) {
         return *this;
     }
     delete[] frames;
     frames = new Matrix[movie2.movie_length];
-    for(int i = 0 ; i < movie2.movie_length ; i++) {
+    for (int i = 0; i < movie2.movie_length; i++) {
         frames[i] = movie2.frames[i];
     }
     movie_name = movie2.movie_name;
@@ -34,3 +34,34 @@ MataMvidia& MataMvidia::operator=(const MataMvidia&  movie2) {
     return *this;
 }
 
+Matrix& MataMvidia::operator[](const int index) const {
+    return frames[index];
+}
+
+MataMvidia& MataMvidia::operator+=(const Matrix matrix2) {
+    Matrix *temp = new Matrix[movie_length + 1];
+    for(int i = 0 ; i < movie_length ; i++) {
+        temp[i] = frames[i];
+    }
+    temp[movie_length] = matrix2;
+
+    delete[] frames;
+    frames = temp;
+
+    return *this;
+}
+
+MataMvidia& MataMvidia::operator+=(const MataMvidia movie2) {
+    Matrix *temp = new Matrix[movie_length + movie2.movie_length];
+    for(int i = 0 ; i < movie_length ; i++) {
+        temp[i] = frames[i];
+    }
+    for(int i = 0 ; i < movie2.movie_length ; i++ ) {
+        temp[i + movie_length] = movie2.frames[i];
+    }
+
+    delete[] frames;
+    frames = temp;
+
+    return *this;
+}
