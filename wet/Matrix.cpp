@@ -1,4 +1,7 @@
 #include "Matrix.h"
+
+#include <cmath>
+
 #include "Utilities.h"
 
 using namespace std;
@@ -203,3 +206,15 @@ Matrix Matrix::transpose() const {
     }
     return transposed;
 }
+
+int Matrix::CalcFrobeniusNorm(Matrix& matrix) {
+    int sum = 0;
+    for (int i = 0; i < matrix.length; i++) {
+        for (int j = 0; j < matrix.width; j++) {
+            sum += matrix(i, j) * matrix(i, j);
+        }
+    }
+    return ::sqrt(sum);
+}
+
+

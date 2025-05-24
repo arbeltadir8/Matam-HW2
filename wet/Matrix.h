@@ -29,4 +29,5 @@ public:
     Matrix rotateClockwise() const;
     Matrix rotateCounterClockwise() const;
     Matrix transpose() const;
+    static int CalcFrobeniusNorm(Matrix& matrix);
 };
