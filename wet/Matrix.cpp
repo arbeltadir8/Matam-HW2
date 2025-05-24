@@ -207,7 +207,7 @@ Matrix Matrix::transpose() const {
     return transposed;
 }
 
-int Matrix::CalcFrobeniusNorm(Matrix& matrix) {
+int Matrix::CalcFrobeniusNorm(const Matrix& matrix) {
     int sum = 0;
     for (int i = 0; i < matrix.length; i++) {
         for (int j = 0; j < matrix.width; j++) {
@@ -216,5 +216,6 @@ int Matrix::CalcFrobeniusNorm(Matrix& matrix) {
     }
     return ::sqrt(sum);
 }
+
 
 

@@ -1,3 +1,5 @@
+#pragma once
+
 #include <ostream>
 
 class Matrix {
@@ -29,5 +31,5 @@ public:
     Matrix rotateClockwise() const;
     Matrix rotateCounterClockwise() const;
     Matrix transpose() const;
-    static int CalcFrobeniusNorm(Matrix& matrix);
+    static int CalcFrobeniusNorm(const Matrix& matrix);
 };
