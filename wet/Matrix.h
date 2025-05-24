@@ -1,7 +1,6 @@
 #include <ostream>
 
-class Matrix
-{
+class Matrix {
     int width;
     int length;
     int* data;
@@ -12,9 +11,12 @@ public:
     ~Matrix();
     Matrix(const Matrix& matrix2);
     Matrix& operator=(const Matrix& matrix2);
-    int& operator()(int row, int col);
+    int& operator()(int row, int col) const;
     friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
     Matrix operator+(const Matrix& matrix2) const;
-    Matrix Matrix::operator-(const Matrix& matrix2) const;
-    Matrix Matrix::operator*(const Matrix& matrix2) const;
+    Matrix operator-(const Matrix& matrix2) const;
+    Matrix operator*(const Matrix& matrix2) const;
+    Matrix& operator+=(const Matrix& matrix2);
+    Matrix& operator-=(const Matrix& matrix2);
+    Matrix& operator*=(const Matrix& matrix2);
 };

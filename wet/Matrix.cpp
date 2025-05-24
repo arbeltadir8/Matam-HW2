@@ -45,7 +45,7 @@ Matrix& Matrix::operator=(const Matrix& matrix2) {
     return *this;
 }
 
-int& Matrix::operator()(int row, int col) {
+int& Matrix::operator()(int row, int col) const {
     if (row > length || col > width) {
         exitWithError(MatamErrorType::OutOfBounds);
     }
@@ -94,17 +94,28 @@ Matrix Matrix::operator*(const Matrix& matrix2) const {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
     Matrix multi(this->length, matrix2.width);
-    for (int i = 0; i < multi.width ; i++) {
-        for(int j = 0; j < multi.length ; j++) {
-            for(int k = 0 ; k < this->width ; k++) {
-                multi(i , j) += *this(i, k) + matrix2(k, j);
+    for (int j = 0; j < multi.width; j++) {
+        for (int i = 0; i < multi.length; i++) {
+            for (int k = 0; k < this->width; k++) {
+                multi(i, j) += (*this)(i, k) * matrix2(k, j);
             }
         }
     }
     return multi;
 }
 
+Matrix& Matrix::operator+=(const Matrix& matrix2) {
+    (*this) = (*this) + matrix2;
+    return *this;
+}
 
+Matrix& Matrix::operator-=(const Matrix& matrix2) {
+    (*this) = (*this) - matrix2;
+    return *this;
+}
 
-
+Matrix& Matrix::operator*=(const Matrix& matrix2) {
+    (*this) = (*this) * matrix2;
+    return *this;
+}
 
