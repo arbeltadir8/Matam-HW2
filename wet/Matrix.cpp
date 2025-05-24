@@ -25,6 +25,10 @@ Matrix::~Matrix()
 Matrix::Matrix(const Matrix& matrix2) : width(matrix2.width), length(matrix2.length),
                                         data(new int[width * length])
 {
+    if (this->width != matrix2.width || this->length != matrix2.length)
+    {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
     for (int i = 0; i < width * length; i++)
     {
         data[i] = matrix2.data[i];
@@ -33,6 +37,10 @@ Matrix::Matrix(const Matrix& matrix2) : width(matrix2.width), length(matrix2.len
 
 Matrix& Matrix::operator=(const Matrix& matrix2)
 {
+    if (this->width != matrix2.width || this->length != matrix2.length)
+    {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
     if (this == &matrix2)
     {
         return *this;
@@ -50,6 +58,10 @@ Matrix& Matrix::operator=(const Matrix& matrix2)
 
 int& Matrix::operator()(int row, int col)
 {
+    if(row > length || col > width)
+    {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
     return this->data[row * width + col];
 }
 
@@ -68,7 +80,7 @@ std::ostream& operator<<(std::ostream& os, const Matrix& matrix)
 
 Matrix Matrix::operator+(const Matrix& matrix2) const
 {
-    if(this->width != matrix2.width || this->length != matrix2.length)
+    if (this->width != matrix2.width || this->length != matrix2.length)
     {
         exitWithError(MatamErrorType::UnmatchedSizes);
     }
@@ -82,6 +94,8 @@ Matrix Matrix::operator+(const Matrix& matrix2) const
     }
     return sum;
 }
+
+
 
 
 
