@@ -187,8 +187,12 @@ Matrix Matrix::rotateCounterClockwise() const {
 
     for (int i = 0; i < rotate.length; i++) {
         for (int j = 0; j < rotate.width; j++) {
-            rotate(j, this->length - 1 - i) = (*this)(i, j);
+            rotate(this->width - 1 - j, i) = (*this)(i, j);
         }
     }
     return rotate;
+}
+
+Matrix Matrix::transpose() const {
+
 }
