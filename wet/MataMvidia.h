@@ -16,7 +16,7 @@ public:
                const int movie_length);
     ~MataMvidia();
     MataMvidia(const MataMvidia& matrix2);
-    
+    MataMvidia& operator=(const MataMvidia& matrix2);
 };
 
 
