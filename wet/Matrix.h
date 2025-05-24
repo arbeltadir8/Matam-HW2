@@ -28,4 +28,5 @@ public:
 
     Matrix rotateClockwise() const;
     Matrix rotateCounterClockwise() const;
+    Matrix transpose() const;
 };
