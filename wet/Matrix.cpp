@@ -58,7 +58,7 @@ int Matrix::operator()(int row, int col) const {
 
 std::ostream& operator<<(std::ostream& os, const Matrix& matrix) {
     for (int i = 0; i < matrix.length; i++) {
-        if(matrix.width != 0) {
+        if (matrix.width != 0) {
             for (int j = 0; j < matrix.width; j++) {
                 os << "|" << matrix(i, j);
             }
