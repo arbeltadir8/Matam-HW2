@@ -22,3 +22,7 @@ tests/verify.target
 ../.gitmodules
 MatamGenericTester
 TechnionMatam
+Utilities.cpp
+Utilities.h
+test.expected
+tests.cpp
