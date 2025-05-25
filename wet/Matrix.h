@@ -13,7 +13,8 @@ public:
     ~Matrix();
     Matrix(const Matrix& matrix2);
     Matrix& operator=(const Matrix& matrix2);
-    int& operator()(int row, int col) const;
+    int& operator()(int row, int col);
+    int operator()(int row, int col) const;
     friend std::ostream& operator<<(std::ostream& os, const Matrix& matrix);
     Matrix operator+(const Matrix& matrix2) const;
     Matrix operator-(const Matrix& matrix2) const;
@@ -24,7 +25,7 @@ public:
     Matrix operator*(const int scalar) const;
     friend Matrix operator*(const int scalar, const Matrix& matrix);
     Matrix operator-() const;
-    Matrix operator*=(const int scalar) const;
+    Matrix& operator*=(const int scalar);
     bool operator==(const Matrix& matrix2) const;
     bool operator!=(const Matrix& matrix2) const;
 
