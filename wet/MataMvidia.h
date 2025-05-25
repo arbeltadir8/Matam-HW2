@@ -17,6 +17,8 @@ public:
     ~MataMvidia();
     MataMvidia(const MataMvidia& matrix2);
     MataMvidia& operator=(const MataMvidia& matrix2);
+    Matrix& operator[](const int index) const;
+    MataMvidia& operator+=(const Matrix& matrix2);
 };
 
 
