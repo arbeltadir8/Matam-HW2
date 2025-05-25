@@ -224,6 +224,7 @@ int Matrix::CalcDeterminant(const Matrix& matrix)
     if (matrix.length != matrix.width){exitWithError(MatamErrorType::NotSquareMatrix);}
     //Det is undefined for non-square matrices.
     if (matrix.length == 1) return matrix(0, 0);
+    else if (matrix.length == 0) return 0;
     int determinant = 0;
     for (int j = 0, sign = 1; j < matrix.width; j++, sign *= -1)
     {
