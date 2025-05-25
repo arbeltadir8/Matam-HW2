@@ -7,6 +7,8 @@ class Matrix {
     int length;
     int* data;
 
+    static Matrix GetMinor_0_j(const Matrix& matrix, int j);
+
 public:
     Matrix(int length, int width, int initial_value = 0);
     Matrix();
@@ -33,4 +35,5 @@ public:
     Matrix rotateCounterClockwise() const;
     Matrix transpose() const;
     static int CalcFrobeniusNorm(const Matrix& matrix);
+    static int CalcDeterminant (const Matrix& matrix);
 };
