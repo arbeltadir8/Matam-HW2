@@ -79,6 +79,7 @@ MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2)
     CopyFrames(*this, temp, length);
     CopyFrames(mataMvidia2, temp+this->movie_length, length - this->movie_length);
     MataMvidia new_movie(this->movie_name, this->creator_name,temp, length);
+    delete[] temp;
     return new_movie;
 }
 
