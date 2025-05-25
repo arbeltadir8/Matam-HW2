@@ -15,7 +15,6 @@ public:
     MataMvidia(const string movie_name, const string creator_name, const Matrix* frames,
                const int movie_length);
     ~MataMvidia();
-
 };
 
 
