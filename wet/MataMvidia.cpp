@@ -93,7 +93,7 @@ std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia) {
         os << "Frame " << i << ":" << endl;
         os << mataMvidia.frames[i] << endl;
     }
-    os << "-----End of Movie-----";
+    os << "-----End of Movie-----" << endl;
     return os;
 }
 
