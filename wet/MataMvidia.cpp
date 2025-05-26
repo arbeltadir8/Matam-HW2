@@ -4,9 +4,12 @@
 
 MataMvidia::MataMvidia(const string movie_name, const string creator_name, const Matrix* array,
                        const int movie_length) : movie_length(movie_length),
-                                                 movie_name(movie_name), creator_name(creator_name),
+                                                 movie_name(movie_name),
+                                                    creator_name(creator_name),
                                                  frames(nullptr) {
-    if (movie_length < 0) exitWithError(MatamErrorType::OutOfBounds);
+    if (movie_length < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
     frames = new Matrix[movie_length];
     for (int i = 0; i < movie_length; i++) {
         frames[i] = array[i];
@@ -43,7 +46,9 @@ MataMvidia& MataMvidia::operator=(const MataMvidia& movie2) {
 }
 
 Matrix& MataMvidia::operator[](const int index) const {
-    if (index >= this->movie_length || index < 0) {exitWithError(MatamErrorType::OutOfBounds);}
+    if (index >= this->movie_length || index < 0) {
+        exitWithError(MatamErrorType::OutOfBounds);
+    }
     return frames[index];
 }
 
@@ -72,8 +77,7 @@ MataMvidia& MataMvidia::operator+=(const Matrix& matrix2) {
     return *this;
 }
 
-MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2)
-{
+MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2) const {
     int length = this->movie_length + mataMvidia2.movie_length;
     Matrix* temp = new Matrix[length];
     CopyFrames(*this, temp, length);
@@ -83,13 +87,11 @@ MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2)
     return new_movie;
 }
 
-std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia)
-{
+std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia) {
     os << "Movie Name: " << mataMvidia.movie_name << endl;
     os << "Author: " << mataMvidia.creator_name << endl;
     os << endl;
-    for (int i = 0; i < mataMvidia.movie_length; i++)
-    {
+    for (int i = 0; i < mataMvidia.movie_length; i++) {
         os << "Frame" << i << ":" << endl;
         os << mataMvidia.frames[i] << endl;
     }
@@ -97,11 +99,11 @@ std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia)
     return os;
 }
 
-void MataMvidia::CopyFrames(const MataMvidia& movie, Matrix* frames, const int frames_length)
-{
-    if (movie.movie_length > frames_length) {exitWithError(MatamErrorType::UnmatchedSizes);}
-    for (int i = 0; i < movie.movie_length; i++)
-    {
+void MataMvidia::CopyFrames(const MataMvidia& movie, Matrix* frames, const int frames_length) {
+    if (movie.movie_length > frames_length) {
+        exitWithError(MatamErrorType::UnmatchedSizes);
+    }
+    for (int i = 0; i < movie.movie_length; i++) {
         frames[i] = movie.frames[i];
     }
 }
