@@ -5,7 +5,7 @@
 MataMvidia::MataMvidia(const string movie_name, const string creator_name, const Matrix* array,
                        const int movie_length) : movie_length(movie_length),
                                                  movie_name(movie_name),
-                                                    creator_name(creator_name),
+                                                 creator_name(creator_name),
                                                  frames(nullptr) {
     if (movie_length < 0) {
         exitWithError(MatamErrorType::OutOfBounds);
@@ -52,12 +52,10 @@ Matrix& MataMvidia::operator[](const int index) const {
     return frames[index];
 }
 
-MataMvidia& MataMvidia::operator+=(const MataMvidia& mtaMvidia2)
-{
-
+MataMvidia& MataMvidia::operator+=(const MataMvidia& mtaMvidia2) {
     Matrix* temp = new Matrix[this->movie_length + mtaMvidia2.movie_length];
     CopyFrames(*this, temp, this->movie_length + mtaMvidia2.movie_length);
-    CopyFrames(mtaMvidia2, temp+this->movie_length, mtaMvidia2.movie_length);
+    CopyFrames(mtaMvidia2, temp + this->movie_length, mtaMvidia2.movie_length);
     delete[] this->frames;
     this->movie_length += mtaMvidia2.movie_length;
     this->frames = temp;
@@ -81,8 +79,8 @@ MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2) const {
     int length = this->movie_length + mataMvidia2.movie_length;
     Matrix* temp = new Matrix[length];
     CopyFrames(*this, temp, length);
-    CopyFrames(mataMvidia2, temp+this->movie_length, length - this->movie_length);
-    MataMvidia new_movie(this->movie_name, this->creator_name,temp, length);
+    CopyFrames(mataMvidia2, temp + this->movie_length, length - this->movie_length);
+    MataMvidia new_movie(this->movie_name, this->creator_name, temp, length);
     delete[] temp;
     return new_movie;
 }
@@ -92,7 +90,7 @@ std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia) {
     os << "Author: " << mataMvidia.creator_name << endl;
     os << endl;
     for (int i = 0; i < mataMvidia.movie_length; i++) {
-        os << "Frame" << i << ":" << endl;
+        os << "Frame " << i << ":" << endl;
         os << mataMvidia.frames[i] << endl;
     }
     os << "-----End of Movie-----";
