@@ -32,10 +32,10 @@ Matrix& Matrix::operator=(const Matrix& matrix2) {
     if (this == &matrix2) {
         return *this;
     }
-    delete[] this->data;
-    this->data = new int[matrix2.width * matrix2.length];
-    this->width = matrix2.width;
-    this->length = matrix2.length;
+    delete[] data;
+    data = new int[matrix2.width * matrix2.length];
+    width = matrix2.width;
+    length = matrix2.length;
     for (int i = 0; i < width * length; i++) {
         data[i] = matrix2.data[i];
     }
@@ -208,44 +208,42 @@ Matrix Matrix::transpose() const {
     return transposed;
 }
 
-int Matrix::CalcFrobeniusNorm(const Matrix& matrix)
-{
+int Matrix::CalcFrobeniusNorm(const Matrix& matrix) {
     int sum = 0;
     for (int i = 0; i < matrix.length; i++) {
         for (int j = 0; j < matrix.width; j++) {
             sum += matrix(i, j) * matrix(i, j);
         }
     }
-    return std::sqrt(sum);
+    return sqrt(sum);
 }
 
-int Matrix::CalcDeterminant(const Matrix& matrix)
-{
-    if (matrix.length != matrix.width){exitWithError(MatamErrorType::NotSquareMatrix);}
+int Matrix::CalcDeterminant(const Matrix& matrix) {
+    if (matrix.length != matrix.width) {
+        exitWithError(MatamErrorType::NotSquareMatrix);
+    }
     //Det is undefined for non-square matrices.
-    if (matrix.length == 1) return matrix(0, 0);
-    else if (matrix.length == 0) return 0;
+    if (matrix.length == 1) {
+        return matrix(0, 0);
+    }
     int determinant = 0;
-    for (int j = 0, sign = 1; j < matrix.width; j++, sign *= -1)
-    {
-        determinant += sign*matrix(0, j)*CalcDeterminant(GetMinor_0_j(matrix, j));
+    for (int j = 0, sign = 1; j < matrix.width; j++, sign *= -1) {
+        determinant += sign * matrix(0, j) * CalcDeterminant(GetMinor_0_j(matrix, j));
     }
     return determinant;
 }
 
-Matrix Matrix::GetMinor_0_j(const Matrix& matrix, int j)
-{
-    if (matrix.length != matrix.width) {exitWithError(MatamErrorType::NotSquareMatrix);}
+Matrix Matrix::GetMinor_0_j(const Matrix& matrix, int j) {
+    if (matrix.length != matrix.width) {
+        exitWithError(MatamErrorType::NotSquareMatrix);
+    }
     //only square matrices has minors.
-    Matrix new_matrix(matrix.length-1, matrix.width-1);
-    for (int l = 1; l < matrix.length; l++)
-    {
+    Matrix new_matrix(matrix.length - 1, matrix.width - 1);
+    for (int l = 1; l < matrix.length; l++) {
         int place = 0;
-        for (int w = 0; w < matrix.width; w++)
-        {
-            if (w != j)
-            {
-                new_matrix(l - 1, place++) = matrix(l,w);
+        for (int w = 0; w < matrix.width; w++) {
+            if (w != j) {
+                new_matrix(l - 1, place++) = matrix(l, w);
             }
         }
     }

@@ -11,7 +11,7 @@ class MataMvidia {
     string creator_name;
     Matrix* frames;
 
-    static  void CopyFrames(const MataMvidia& movie, Matrix* frames, int frames_length);
+    static void CopyFrames(const MataMvidia& movie, Matrix* frames, int frames_length);
 
 public:
     MataMvidia(const string movie_name, const string creator_name, const Matrix* frames,
