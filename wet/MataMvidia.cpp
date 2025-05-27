@@ -72,7 +72,7 @@ MataMvidia& MataMvidia::operator+=(const Matrix& matrix2) {
     return *this;
 }
 
-MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2)
+MataMvidia MataMvidia::operator+(const MataMvidia& mataMvidia2) const
 {
     int length = this->movie_length + mataMvidia2.movie_length;
     Matrix* temp = new Matrix[length];

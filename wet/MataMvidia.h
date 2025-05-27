@@ -22,7 +22,7 @@ public:
     Matrix& operator[](const int index) const;
     MataMvidia& operator+=(const MataMvidia& mtaMvidia2);
     MataMvidia& operator+=(const Matrix& matrix2);
-    MataMvidia operator+(const MataMvidia& mataMvidia2);
+    MataMvidia operator+(const MataMvidia& mataMvidia2) const;
 
     friend std::ostream& operator<<(std::ostream& os, const MataMvidia& mataMvidia);
 };
