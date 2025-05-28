@@ -219,7 +219,7 @@ int Matrix::CalcFrobeniusNorm(const Matrix& matrix) {
 }
 
 int Matrix::CalcDeterminant(const Matrix& matrix) {
-    if (matrix.length != matrix.width) {
+    if (matrix.length != matrix.width || matrix.length == 0) {
         exitWithError(MatamErrorType::NotSquareMatrix);
     }
     //Det is undefined for non-square matrices.
